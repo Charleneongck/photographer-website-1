@@ -4,7 +4,8 @@ A one-page static site (plain HTML and CSS, no build step).
 
 ## Files
 - `index.html` the page
-- `styles.css` all styling
+- `styles.css` all styling (dark theme and scroll animations)
+- `script.js` scroll reveal logic
 - `images/` portfolio photos
 - `vercel.json` Vercel settings
 

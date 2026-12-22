@@ -1,14 +1,18 @@
 :root {
-  --bg: #EFEAE3;
-  --bg-contact: #E5DED4;
-  --ink: #2E2925;
-  --ink-soft: #5A5148;
-  --accent: #7A4E36;
+  --bg: #14110F;
+  --bg-contact: #1B1714;
+  --ink: #EDE6DC;
+  --ink-soft: #AEA499;
+  --accent: #D2A97F;
+  --slot-a: #221D19;
+  --slot-b: #2A2420;
+  --slot-c: #1E1916;
   --serif: 'Newsreader', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
 }
 
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -17,25 +21,42 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.0625rem;
   line-height: 1.7;
+  overflow-x: hidden;
 }
 
 a { color: var(--ink); }
 a:hover { color: var(--accent); }
+::selection { background: var(--accent); color: #14110F; }
 
 h1, h2 { font-family: var(--serif); font-weight: 300; margin: 0; }
 
+/* ---------- scroll progress line ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ---------- hero ---------- */
 .hero {
   box-sizing: border-box;
-  padding: 7rem 6% 6rem;
+  min-height: 100svh;
+  padding: 6rem 6%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   text-align: center;
   gap: 1.5rem;
 }
 .hero h1 {
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1.02;
   letter-spacing: -0.01em;
 }
 .tagline { margin: 0; max-width: 34rem; font-size: 1.1875rem; color: var(--ink-soft); }
@@ -44,41 +65,65 @@ h1, h2 { font-family: var(--serif); font-weight: 300; margin: 0; }
   display: inline-block;
   padding: 0.95rem 2.25rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: #F7F3ED;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #14110F;
   text-decoration: none;
   font-size: 1rem;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
 }
-.cta:hover { background: var(--accent); color: #F7F3ED; }
+.cta:hover { background: transparent; color: var(--accent); transform: translateY(-2px); }
 
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  width: 1px;
+  height: 3.5rem;
+  background: linear-gradient(var(--accent), transparent);
+  transform-origin: top;
+}
+.hero-wrap { position: relative; }
+
+/* ---------- portfolio ---------- */
 .portfolio {
   box-sizing: border-box;
   max-width: 76rem;
   margin: 0 auto;
-  padding: 0 5% 9rem;
+  padding: 6rem 5% 9rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(260px, 28%), 1fr));
   gap: 2.5rem;
 }
-.portfolio img,
-.slot {
+.frame {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--slot-a);
+}
+.frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  box-sizing: border-box;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%;
+  scale: 1.12;
+  transition: scale 1.4s var(--ease);
 }
-.portfolio img { object-fit: cover; object-position: 50% 80%; }
+.frame:hover img { scale: 1.18; }
+
 .slot {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.875rem;
-  background: #DDD4C8;
-  color: #4F463D;
+  color: #A39989;
 }
-.slot:nth-of-type(odd) { background: #D5CABC; color: #453D35; }
-.slot:nth-of-type(3n) { background: #E2DAD0; }
+.slot:nth-of-type(odd) { background: var(--slot-b); }
+.slot:nth-of-type(3n) { background: var(--slot-c); }
 
+/* ---------- about ---------- */
 .about {
   box-sizing: border-box;
   max-width: 44rem;
@@ -89,23 +134,122 @@ h1, h2 { font-family: var(--serif); font-weight: 300; margin: 0; }
 .about h2 { margin-bottom: 1.5rem; font-style: italic; font-size: 2.5rem; line-height: 1.2; }
 .about p { margin: 0 0 1rem; }
 .about p:last-child { margin: 0; }
+.rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0 auto 2.5rem;
+  background: var(--accent);
+  transform-origin: center;
+}
 
+/* ---------- contact ---------- */
 .contact {
   box-sizing: border-box;
   background: var(--bg-contact);
-  padding: 7rem 6%;
+  padding: 8rem 6%;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
 }
-.contact h2 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; }
-.contact p { margin: 0; max-width: 32rem; color: #554C43; }
+.contact h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.15; }
+.contact p { margin: 0; max-width: 32rem; color: var(--ink-soft); }
 .email {
+  position: relative;
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
   padding: 0.5rem 0;
   overflow-wrap: anywhere;
+  text-decoration: none;
+  color: var(--accent);
 }
-address { font-style: normal; color: #554C43; }
+.email::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.email:hover::after { transform: scaleX(0.35); }
+address { font-style: normal; color: var(--ink-soft); }
+
+/* =====================================================
+   Motion. Everything below only runs when JS is on and
+   the visitor has not asked for reduced motion.
+   ===================================================== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* hero entrance */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(36px); filter: blur(10px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes drip { 0%, 100% { transform: scaleY(0.4); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+  .js .hero h1   { animation: rise 1.4s var(--ease) 0.15s backwards; }
+  .js .tagline   { animation: rise 1.4s var(--ease) 0.45s backwards; }
+  .js .cta       { animation: rise 1.4s var(--ease) 0.75s backwards; }
+  .js .scroll-hint { animation: grow-y 1.4s var(--ease) 1.2s backwards, drip 2.8s ease-in-out 2.6s infinite; }
+
+  /* reveal on scroll */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(48px);
+    filter: blur(6px);
+    transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+
+  /* photos open like a curtain */
+  .js .frame[data-reveal] {
+    transform: translateY(70px);
+    filter: none;
+    transition: opacity 1.2s var(--ease), transform 1.4s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .js .frame[data-reveal]::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--bg);
+    transform-origin: top;
+    transition: transform 1.5s var(--ease);
+    transition-delay: var(--d, 0s);
+    pointer-events: none;
+  }
+  .js .frame[data-reveal].in::after { transform: scaleY(0); }
+
+  .js .rule[data-reveal] { transform: scaleX(0); filter: none; }
+  .js .rule[data-reveal].in { transform: scaleX(1); }
+
+  /* scroll-linked effects, where the browser supports them */
+  @supports (animation-timeline: scroll()) {
+    @keyframes progress { to { transform: scaleX(1); } }
+    .progress { animation: progress linear both; animation-timeline: scroll(root); }
+
+    @keyframes hero-out {
+      to { opacity: 0; transform: translateY(-70px) scale(0.96); filter: blur(8px); }
+    }
+    .hero-inner {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-5%); }
+      to   { transform: translateY(5%); }
+    }
+    .frame img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
