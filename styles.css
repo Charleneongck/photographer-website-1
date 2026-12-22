@@ -1,0 +1,111 @@
+:root {
+  --bg: #EFEAE3;
+  --bg-contact: #E5DED4;
+  --ink: #2E2925;
+  --ink-soft: #5A5148;
+  --accent: #7A4E36;
+  --serif: 'Newsreader', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--accent); }
+
+h1, h2 { font-family: var(--serif); font-weight: 300; margin: 0; }
+
+.hero {
+  box-sizing: border-box;
+  padding: 7rem 6% 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.tagline { margin: 0; max-width: 34rem; font-size: 1.1875rem; color: var(--ink-soft); }
+.cta {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 0.95rem 2.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #F7F3ED;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.cta:hover { background: var(--accent); color: #F7F3ED; }
+
+.portfolio {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 5% 9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(260px, 28%), 1fr));
+  gap: 2.5rem;
+}
+.portfolio img,
+.slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  box-sizing: border-box;
+}
+.portfolio img { object-fit: cover; object-position: 50% 80%; }
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  background: #DDD4C8;
+  color: #4F463D;
+}
+.slot:nth-of-type(odd) { background: #D5CABC; color: #453D35; }
+.slot:nth-of-type(3n) { background: #E2DAD0; }
+
+.about {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 6% 9rem;
+  text-align: center;
+}
+.about h2 { margin-bottom: 1.5rem; font-style: italic; font-size: 2.5rem; line-height: 1.2; }
+.about p { margin: 0 0 1rem; }
+.about p:last-child { margin: 0; }
+
+.contact {
+  box-sizing: border-box;
+  background: var(--bg-contact);
+  padding: 7rem 6%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.contact h2 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; }
+.contact p { margin: 0; max-width: 32rem; color: #554C43; }
+.email {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  padding: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+address { font-style: normal; color: #554C43; }
